@@ -1,11 +1,9 @@
-import os
 from google import genai
 from dotenv import load_dotenv
 
-load_dotenv(r"D:\Agents\.env")
-api = os.getenv("GEMINI_API_KEY")
+load_dotenv()
 
-client = genai.Client(api_key=api)
+client = genai.Client()
 
 prompt = input("enter your prompt :")
 response = client.models.generate_content(
