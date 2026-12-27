@@ -28,3 +28,17 @@ def book_tickets(show_id: str, seats: int) -> dict:
     update_one("shows", {"_id": show_id}, {"seats_left": show["seats_left"] - seats})
     insert_one("bookings", booking)
     return {"booking": booking}
+
+
+def cancel_booking(booking_id: str) -> dict:
+    matches = find("bookings", {"_id": booking_id.strip().lower()})
+    if not matches:
+        return {"error": "No booking with that id"}
+    booking = matches[0]
+    if booking.get("status") == "cancelled":
+        return {"error": "This booking is already cancelled"}
+
+    show = find("shows", {"_id": booking["show_id"]})[0]
+    update_one("bookings", {"_id": booking["_id"]}, {"status": "cancelled"})
+    update_one("shows", {"_id": show["_id"]}, {"seats_left": show["seats_left"] + booking["seats"]})
+    return {"cancelled": booking["_id"], "movie": show["movie"], "seats": booking["seats"]}

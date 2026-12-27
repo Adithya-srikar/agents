@@ -35,6 +35,8 @@ def upload_file(path):
         raise RuntimeError(f"Gemini could not process {path}")
     return file
 
+#similarly for urls we can simply 
+    #httpx.get(doc_url).content
 
 # text, code or CSV
 def load_text(path):
@@ -48,5 +50,13 @@ def load_small_pdf(path):
         mime_type="application/pdf",
     )
 
+#for large files use io module
+    # io.BytesIO(httpx.get(doc_url).content)
+    #  pdf = client.files.upload(
+    #      file=doc_data,
+    #      config ={
+    #          "mime_type" : "application/json"
+    #      }
+    #  )
 
 print("response is: ", ask(load_image("./Ex-2/test.jpg"), "describe", "be funny in just 10 words"))

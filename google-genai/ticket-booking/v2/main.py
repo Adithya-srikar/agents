@@ -5,11 +5,11 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-from tools import book_tickets, search_shows
+from tools import book_tickets, cancel_booking, search_shows
 
 load_dotenv()
 
-TOOLS = {"search_shows": search_shows, "book_tickets": book_tickets}
+TOOLS = {"search_shows": search_shows, "book_tickets": book_tickets, "cancel_booking": cancel_booking}
 SYSTEM_PROMPT = (Path(__file__).parent / "system.md").read_text(encoding="utf-8")
 
 
