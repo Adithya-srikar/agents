@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "SH001",
+    "movie": "Interstellar",
+    "city": "Hyderabad",
+    "theatre": "PVR Banjara Hills",
+    "date": "2026-12-29",
+    "time": "18:30",
+    "price": 250,
+    "seats_left": 40
+  },
+  {
+    "_id": "SH002",
+    "movie": "Interstellar",
+    "city": "Hyderabad",
+    "theatre": "INOX GVK One",
+    "date": "2026-12-29",
+    "time": "21:45",
+    "price": 300,
+    "seats_left": 1
+  },
+  {
+    "_id": "SH003",
+    "movie": "Inception",
+    "city": "Bengaluru",
+    "theatre": "PVR Orion",
+    "date": "2026-12-29",
+    "time": "19:00",
+    "price": 280,
+    "seats_left": 0
+  }
+]
